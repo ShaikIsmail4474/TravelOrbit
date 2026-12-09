@@ -1,7 +1,9 @@
+
 import { useEffect, useState } from 'react'
 
 import {
-  ArrowRight
+  ArrowRight,
+  Play
 } from 'lucide-react'
 
 import Navbar from '../components/Navbar'
@@ -25,37 +27,33 @@ function Home() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-
     const loadPackages = async () => {
-
       try {
-
         setLoading(true)
         setError('')
 
         const data = await getPackages()
 
         setPackages(data)
-
       } catch (err) {
-
         console.error('Failed to load packages:', err)
 
         setError(
           'Unable to load travel packages. Please try again later.'
         )
-
       } finally {
-
         setLoading(false)
-
       }
-
     }
 
     loadPackages()
-
   }, [])
+
+  const scrollToSection = (sectionId) => {
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: 'smooth'
+    })
+  }
 
   return (
     <>
@@ -63,24 +61,81 @@ function Home() {
 
       <main>
 
-        {/* HERO / INTRO */}
-        <section className="home-placeholder">
-          <div className="container">
+        {/* =================================
+            PROFESSIONAL HERO SECTION
+        ================================= */}
 
-            <h1>
-              Travel & Tourism Management Portal
-            </h1>
+        <section className="hero">
 
-            <p>
-              Explore destinations, discover travel packages,
-              and plan your next journey.
-            </p>
+          {/* Background overlay */}
+          <div className="hero-overlay"></div>
+
+          <div className="hero-container container">
+
+            <div className="hero-content">
+
+              {/* Hero badge */}
+              <div className="hero-badge">
+                <span></span>
+                Discover Your Next Adventure
+              </div>
+
+              {/* Main heading */}
+              <h1>
+                Explore the World,
+                <br />
+                <span>Your Way.</span>
+              </h1>
+
+              {/* Description */}
+              <p>
+                Discover breathtaking destinations, explore amazing
+                travel packages, and create unforgettable memories
+                with TravelOrbit. Your next adventure starts here.
+              </p>
+
+              {/* Action buttons */}
+              <div className="hero-actions">
+
+                <button
+                  type="button"
+                  className="hero-primary-btn"
+                  onClick={() => scrollToSection('packages')}
+                >
+                  Explore Packages
+                  <ArrowRight size={19} />
+                </button>
+
+                <button
+                  type="button"
+                  className="hero-play-btn"
+                  onClick={() => scrollToSection('about')}
+                >
+                  <span className="play-icon">
+                    <Play size={17} fill="currentColor" />
+                  </span>
+
+                  Discover TravelOrbit
+                </button>
+
+              </div>
+
+            </div>
 
           </div>
+
+          {/* =================================
+              HERO SEARCH AREA
+              Existing search UI can be added here
+          ================================= */}
+
         </section>
 
 
-        {/* DESTINATIONS */}
+        {/* =================================
+            POPULAR DESTINATIONS
+        ================================= */}
+
         <section
           className="destinations-section"
           id="destinations"
@@ -117,7 +172,6 @@ function Home() {
 
             </div>
 
-
             <div className="destination-grid">
 
               {destinations.map((destination) => (
@@ -134,7 +188,10 @@ function Home() {
         </section>
 
 
-        {/* FEATURED PACKAGES */}
+        {/* =================================
+            FEATURED TRAVEL PACKAGES
+        ================================= */}
+
         <section
           className="packages-section"
           id="packages"
@@ -172,15 +229,21 @@ function Home() {
             </div>
 
 
+            {/* Loading state */}
+
             {loading && (
               <Loading message="Loading travel packages..." />
             )}
 
 
+            {/* Error state */}
+
             {!loading && error && (
               <ErrorMessage message={error} />
             )}
 
+
+            {/* Empty state */}
 
             {!loading && !error && packages.length === 0 && (
 
@@ -198,6 +261,8 @@ function Home() {
 
             )}
 
+
+            {/* Package cards */}
 
             {!loading && !error && packages.length > 0 && (
 
@@ -223,7 +288,10 @@ function Home() {
         </section>
 
 
-        {/* ABOUT */}
+        {/* =================================
+            ABOUT TRAVELORBIT
+        ================================= */}
+
         <section
           className="about-section"
           id="about"

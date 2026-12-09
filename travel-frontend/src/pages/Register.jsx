@@ -1,5 +1,19 @@
+
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Plane,
+  MapPin,
+  Compass,
+  ShieldCheck,
+  CheckCircle2,
+  AlertCircle
+} from 'lucide-react'
+
 import api from '../services/api'
 import './Register.css'
 
@@ -50,10 +64,7 @@ function Register() {
         }
       )
 
-      console.log(
-        'Registration response:',
-        response.data
-      )
+      console.log('Registration response:', response.data)
 
       setMessage(
         'Registration successful! Redirecting to sign in...'
@@ -65,28 +76,19 @@ function Register() {
 
     } catch (error) {
 
-      console.error(
-        'Registration failed:',
-        error
-      )
+      console.error('Registration failed:', error)
 
       if (error.response?.status === 409) {
 
-        setMessage(
-          'Email already exists'
-        )
+        setMessage('Email already exists')
 
       } else if (error.response?.data?.message) {
 
-        setMessage(
-          error.response.data.message
-        )
+        setMessage(error.response.data.message)
 
       } else {
 
-        setMessage(
-          'Unable to register. Please try again.'
-        )
+        setMessage('Unable to register. Please try again.')
 
       }
 
@@ -95,73 +97,94 @@ function Register() {
   }
 
   return (
+
     <div className="register-page">
 
       <div className="register-container">
 
-        {/* LEFT SIDE */}
+        {/* LEFT SIDE - TRAVEL INTRODUCTION */}
 
         <div className="register-info">
 
-          <div className="register-brand">
-            Travel<span>Ease</span>
-          </div>
+          <div className="register-info-overlay"></div>
 
-          <h1>
-            Start your next
-            <br />
-            adventure today.
-          </h1>
+          <div className="register-info-content">
 
-          <p>
-            Create your account and discover beautiful destinations,
-            exciting travel packages, and unforgettable experiences.
-          </p>
+            <Link to="/" className="register-brand">
+              Travel<span>Orbit</span>
+              <Plane size={24} />
+            </Link>
 
-          <div className="register-feature">
+            <div className="register-welcome">
 
-            <span>🌴</span>
+              <span className="register-tagline">
+                <span></span>
+                YOUR JOURNEY STARTS HERE
+              </span>
 
-            <div>
-              <strong>
-                Explore Destinations
-              </strong>
+              <h1>
+                Start your next
+                <br />
+                <span>adventure</span>
+                <br />
+                today.
+              </h1>
 
-              <small>
-                Discover amazing places around the world.
-              </small>
+              <p>
+                Create your account and discover beautiful destinations,
+                exciting travel packages, and unforgettable experiences.
+                Your next adventure begins with TravelOrbit.
+              </p>
+
             </div>
 
-          </div>
+            {/* FEATURES */}
 
-          <div className="register-feature">
+            <div className="register-features">
 
-            <span>✈️</span>
+              <div className="register-feature">
 
-            <div>
-              <strong>
-                Plan Your Journey
-              </strong>
+                <div className="register-feature-icon">
+                  <MapPin size={21} />
+                </div>
 
-              <small>
-                Find travel packages made for you.
-              </small>
+                <div>
+                  <strong>Explore Destinations</strong>
+                  <small>Discover amazing places around the world.</small>
+                </div>
+
+              </div>
+
+              <div className="register-feature">
+
+                <div className="register-feature-icon">
+                  <Compass size={21} />
+                </div>
+
+                <div>
+                  <strong>Plan Your Journey</strong>
+                  <small>Find travel packages made for you.</small>
+                </div>
+
+              </div>
+
+              <div className="register-feature">
+
+                <div className="register-feature-icon">
+                  <ShieldCheck size={21} />
+                </div>
+
+                <div>
+                  <strong>Create Memories</strong>
+                  <small>Make every journey special.</small>
+                </div>
+
+              </div>
+
             </div>
 
-          </div>
-
-          <div className="register-feature">
-
-            <span>🌎</span>
-
-            <div>
-              <strong>
-                Create Memories
-              </strong>
-
-              <small>
-                Make every journey special.
-              </small>
+            <div className="register-info-footer">
+              Discover more. Travel better. Live unforgettable.
             </div>
 
           </div>
@@ -169,28 +192,35 @@ function Register() {
         </div>
 
 
-        {/* RIGHT SIDE */}
+        {/* RIGHT SIDE - REGISTRATION FORM */}
 
         <div className="register-card">
 
+          <Link to="/" className="register-mobile-brand">
+            Travel<span>Orbit</span>
+            <Plane size={21} />
+          </Link>
+
           <div className="register-header">
 
-            <h2>
-              Create Account
-            </h2>
+            <span className="register-heading-label">
+              JOIN TRAVELORBIT
+            </span>
+
+            <h2>Create Your Account</h2>
 
             <p>
-              Join TravelEase and start exploring
+              Sign up today and start exploring the world.
             </p>
 
           </div>
 
 
-          <form onSubmit={handleRegister}>
+          <form onSubmit={handleRegister} autoComplete="on">
 
-            {/* NAME */}
+            {/* FULL NAME */}
 
-            <div className="form-group">
+            <div className="register-form-group">
 
               <label htmlFor="name">
                 Full Name
@@ -200,9 +230,7 @@ function Register() {
                 id="name"
                 type="text"
                 value={name}
-                onChange={(e) =>
-                  setName(e.target.value)
-                }
+                onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your full name"
                 autoComplete="name"
                 required
@@ -213,7 +241,7 @@ function Register() {
 
             {/* EMAIL */}
 
-            <div className="form-group">
+            <div className="register-form-group">
 
               <label htmlFor="email">
                 Email Address
@@ -223,9 +251,7 @@ function Register() {
                 id="email"
                 type="email"
                 value={email}
-                onChange={(e) =>
-                  setEmail(e.target.value)
-                }
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 autoComplete="email"
                 required
@@ -236,87 +262,74 @@ function Register() {
 
             {/* PASSWORD */}
 
-            <div className="form-group">
+            <div className="register-form-group">
 
               <label htmlFor="password">
                 Password
               </label>
 
-              <div className="password-input-wrapper">
+              <div className="register-password-wrapper">
 
                 <input
                   id="password"
-                  type={
-                    showPassword
-                      ? 'text'
-                      : 'password'
-                  }
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
-                  onChange={(e) =>
-                    setPassword(e.target.value)
-                  }
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a password"
                   autoComplete="new-password"
                   required
-                  minLength="6"
+                  minLength={6}
                 />
 
                 <button
                   type="button"
-                  className="password-toggle"
-                  onClick={() =>
-                    setShowPassword(!showPassword)
-                  }
+                  className="register-password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
                   aria-label={
-                    showPassword
-                      ? 'Hide password'
-                      : 'Show password'
+                    showPassword ? 'Hide password' : 'Show password'
                   }
                 >
                   {showPassword
-                    ? '🙈'
-                    : '👁️'}
+                    ? <EyeOff size={19} />
+                    : <Eye size={19} />
+                  }
                 </button>
 
               </div>
+
+              <small className="register-input-hint">
+                Password must contain at least 6 characters.
+              </small>
 
             </div>
 
 
             {/* CONFIRM PASSWORD */}
 
-            <div className="form-group">
+            <div className="register-form-group">
 
               <label htmlFor="confirmPassword">
                 Confirm Password
               </label>
 
-              <div className="password-input-wrapper">
+              <div className="register-password-wrapper">
 
                 <input
                   id="confirmPassword"
-                  type={
-                    showConfirmPassword
-                      ? 'text'
-                      : 'password'
-                  }
+                  type={showConfirmPassword ? 'text' : 'password'}
                   value={confirmPassword}
-                  onChange={(e) =>
-                    setConfirmPassword(e.target.value)
-                  }
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm your password"
                   autoComplete="new-password"
                   required
-                  minLength="6"
+                  minLength={6}
                 />
 
                 <button
                   type="button"
-                  className="password-toggle"
+                  className="register-password-toggle"
                   onClick={() =>
-                    setShowConfirmPassword(
-                      !showConfirmPassword
-                    )
+                    setShowConfirmPassword(!showConfirmPassword)
                   }
                   aria-label={
                     showConfirmPassword
@@ -325,25 +338,32 @@ function Register() {
                   }
                 >
                   {showConfirmPassword
-                    ? '🙈'
-                    : '👁️'}
+                    ? <EyeOff size={19} />
+                    : <Eye size={19} />
+                  }
                 </button>
 
               </div>
 
 
-              {/* PASSWORD MATCH MESSAGE */}
+              {/* PASSWORD MATCH STATUS */}
 
               {passwordsDoNotMatch && (
-                <div className="password-status error">
-                  ❌ Passwords do not match
+
+                <div className="register-password-status error">
+                  <AlertCircle size={15} />
+                  Passwords do not match
                 </div>
+
               )}
 
               {passwordsMatch && (
-                <div className="password-status success">
-                  ✅ Passwords match
+
+                <div className="register-password-status success">
+                  <CheckCircle2 size={15} />
+                  Passwords match
                 </div>
+
               )}
 
             </div>
@@ -352,17 +372,19 @@ function Register() {
             {/* GENERAL MESSAGE */}
 
             {message && (
+
               <div
+                role="alert"
+                aria-live="polite"
                 className={
-                  message.startsWith(
-                    'Registration successful'
-                  )
+                  message.startsWith('Registration successful')
                     ? 'register-message success'
                     : 'register-message error'
                 }
               >
                 {message}
               </div>
+
             )}
 
 
@@ -371,14 +393,18 @@ function Register() {
             <button
               type="submit"
               className="register-button"
-              disabled={
-                loading ||
-                passwordsDoNotMatch
-              }
+              disabled={loading || passwordsDoNotMatch}
             >
-              {loading
-                ? 'Creating Account...'
-                : 'Create Account'}
+
+              {loading ? (
+                'Creating Account...'
+              ) : (
+                <>
+                  Create Account
+                  <ArrowRight size={19} />
+                </>
+              )}
+
             </button>
 
           </form>
@@ -391,16 +417,19 @@ function Register() {
             <p>
               Already have an account?{' '}
 
-              <span
-                onClick={() =>
-                  navigate('/login')
-                }
-              >
-                Sign in
-              </span>
-
+              <Link to="/login">
+                Sign In
+              </Link>
             </p>
 
+          </div>
+
+
+          {/* SECURITY */}
+
+          <div className="register-security">
+            <ShieldCheck size={16} />
+            Your account is protected with secure authentication.
           </div>
 
         </div>
@@ -408,6 +437,7 @@ function Register() {
       </div>
 
     </div>
+
   )
 }
 

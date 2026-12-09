@@ -1,7 +1,20 @@
+
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Plane,
+  MapPin,
+  Compass,
+  ShieldCheck
+} from 'lucide-react'
+
 import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
+
 import './Login.css'
 
 function Login() {
@@ -24,54 +37,27 @@ function Login() {
 
     try {
 
-      const response = await api.post(
-        '/auth/login',
-        {
-          email,
-          password
-        }
-      )
+      const response = await api.post('/auth/login', {
+        email,
+        password
+      })
 
-      /*
-       * Save user and JWT token
-       * through AuthContext.
-       */
       login(response.data)
 
       setMessage('Login successful!')
 
-      console.log(
-        'Login response:',
-        response.data
-      )
-
-      /*
-       * Login successful.
-       * Navigate directly to Home page.
-       */
       setTimeout(() => {
         navigate('/')
       }, 800)
 
     } catch (error) {
 
-      console.error(
-        'Login failed:',
-        error
-      )
+      console.error('Login failed:', error)
 
       if (error.response?.status === 401) {
-
-        setMessage(
-          'Invalid email or password'
-        )
-
+        setMessage('Invalid email or password')
       } else {
-
-        setMessage(
-          'Unable to connect to server'
-        )
-
+        setMessage('Unable to connect to server')
       }
 
       setLoading(false)
@@ -79,6 +65,7 @@ function Login() {
   }
 
   return (
+
     <div className="login-page">
 
       <div className="login-container">
@@ -87,65 +74,85 @@ function Login() {
 
         <div className="login-info">
 
-          <div className="login-brand">
-            Travel<span>Ease</span>
-          </div>
+          <div className="login-info-overlay"></div>
 
-          <h1>
-            Explore the world,
-            <br />
-            one journey at a time.
-          </h1>
+          <div className="login-info-content">
 
-          <p>
-            Discover beautiful destinations, exciting travel packages,
-            and unforgettable experiences.
-          </p>
+            <Link to="/" className="login-brand">
+              Travel<span>Orbit</span>
+              <Plane size={24} />
+            </Link>
 
-          <div className="login-feature">
+            <div className="login-welcome">
 
-            <span>✈️</span>
+              <span className="login-tagline">
+                <span></span>
+                YOUR JOURNEY STARTS HERE
+              </span>
 
-            <div>
-              <strong>
-                Discover Destinations
-              </strong>
+              <h1>
+                Explore the world,
+                <br />
+                <span>one journey</span>
+                <br />
+                at a time.
+              </h1>
 
-              <small>
-                Find your next perfect getaway.
-              </small>
+              <p>
+                Discover beautiful destinations, exciting travel
+                packages, and unforgettable experiences.
+                Your next adventure is just one step away.
+              </p>
+
             </div>
 
-          </div>
+            {/* FEATURES */}
 
-          <div className="login-feature">
+            <div className="login-features">
 
-            <span>🏨</span>
+              <div className="login-feature">
 
-            <div>
-              <strong>
-                Easy Travel Planning
-              </strong>
+                <div className="login-feature-icon">
+                  <MapPin size={21} />
+                </div>
 
-              <small>
-                Choose packages that suit your journey.
-              </small>
+                <div>
+                  <strong>Discover Destinations</strong>
+                  <small>Find your next perfect getaway.</small>
+                </div>
+
+              </div>
+
+              <div className="login-feature">
+
+                <div className="login-feature-icon">
+                  <Compass size={21} />
+                </div>
+
+                <div>
+                  <strong>Easy Travel Planning</strong>
+                  <small>Choose packages that suit your journey.</small>
+                </div>
+
+              </div>
+
+              <div className="login-feature">
+
+                <div className="login-feature-icon">
+                  <ShieldCheck size={21} />
+                </div>
+
+                <div>
+                  <strong>Manage Your Bookings</strong>
+                  <small>Keep your travel plans organized.</small>
+                </div>
+
+              </div>
+
             </div>
 
-          </div>
-
-          <div className="login-feature">
-
-            <span>🌎</span>
-
-            <div>
-              <strong>
-                Unforgettable Experiences
-              </strong>
-
-              <small>
-                Make every trip memorable.
-              </small>
+            <div className="login-info-footer">
+              Discover more. Travel better. Live unforgettable.
             </div>
 
           </div>
@@ -153,27 +160,31 @@ function Login() {
         </div>
 
 
-        {/* RIGHT SIDE */}
+        {/* RIGHT SIDE - LOGIN FORM */}
 
         <div className="login-card">
 
+          <Link to="/" className="login-mobile-brand">
+            Travel<span>Orbit</span>
+            <Plane size={21} />
+          </Link>
+
           <div className="login-header">
 
-            <h2>
-              Welcome Back
-            </h2>
+            <span className="login-heading-label">
+              WELCOME BACK
+            </span>
+
+            <h2>Sign in to your account</h2>
 
             <p>
-              Sign in to continue your journey
+              Continue your journey with TravelOrbit.
             </p>
 
           </div>
 
 
-          <form
-            onSubmit={handleLogin}
-            autoComplete="off"
-          >
+          <form onSubmit={handleLogin} autoComplete="on">
 
             {/* EMAIL */}
 
@@ -183,17 +194,19 @@ function Login() {
                 Email Address
               </label>
 
-              <input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) =>
-                  setEmail(e.target.value)
-                }
-                placeholder="Enter your email"
-                autoComplete="off"
-                required
-              />
+              <div className="login-input-wrapper">
+
+                <input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  autoComplete="username"
+                  required
+                />
+
+              </div>
 
             </div>
 
@@ -206,39 +219,28 @@ function Login() {
                 Password
               </label>
 
-              <div className="password-wrapper">
+              <div className="login-input-wrapper">
 
                 <input
                   id="password"
-                  type={
-                    showPassword
-                      ? 'text'
-                      : 'password'
-                  }
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
-                  onChange={(e) =>
-                    setPassword(e.target.value)
-                  }
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  autoComplete="new-password"
+                  autoComplete="current-password"
                   required
                 />
 
                 <button
                   type="button"
                   className="password-toggle"
-                  onClick={() =>
-                    setShowPassword(!showPassword)
-                  }
-                  aria-label={
-                    showPassword
-                      ? 'Hide password'
-                      : 'Show password'
-                  }
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword
-                    ? '🙈'
-                    : '👁️'}
+                    ? <EyeOff size={19} />
+                    : <Eye size={19} />
+                  }
                 </button>
 
               </div>
@@ -249,7 +251,9 @@ function Login() {
             {/* MESSAGE */}
 
             {message && (
+
               <div
+                role="alert"
                 className={
                   message === 'Login successful!'
                     ? 'login-message success'
@@ -258,6 +262,7 @@ function Login() {
               >
                 {message}
               </div>
+
             )}
 
 
@@ -268,31 +273,40 @@ function Login() {
               className="login-button"
               disabled={loading}
             >
-              {loading
-                ? 'Signing in...'
-                : 'Sign In'}
+
+              {loading ? (
+                'Signing in...'
+              ) : (
+                <>
+                  Sign In
+                  <ArrowRight size={19} />
+                </>
+              )}
+
             </button>
 
           </form>
 
 
-          {/* REGISTER LINK */}
+          {/* REGISTER */}
 
           <div className="login-footer">
 
             <p>
               Don't have an account?{' '}
-
-              <span
-                onClick={() =>
-                  navigate('/register')
-                }
-              >
-                Register here
-              </span>
-
+              <Link to="/register">
+                Create an account
+              </Link>
             </p>
 
+          </div>
+
+
+          {/* SECURITY */}
+
+          <div className="login-security">
+            <ShieldCheck size={16} />
+            Secure login powered by TravelOrbit
           </div>
 
         </div>
@@ -300,6 +314,7 @@ function Login() {
       </div>
 
     </div>
+
   )
 }
 
